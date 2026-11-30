@@ -4,6 +4,15 @@ import motor.motor_asyncio
 import redis.asyncio as redis
 from aiogram import Bot, Dispatcher
 
+import certifi
+import motor.motor_asyncio
+
+mongo_client = motor.motor_asyncio.AsyncIOMotorClient(
+    settings.MONGO_URI,
+    tlsCAFile=certifi.where(),
+    serverSelectionTimeoutMS=20000,
+)
+
 from config.settings import Settings
 from security.crypto import SaaSCryptoService
 
