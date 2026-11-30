@@ -1,9 +1,8 @@
+
 import asyncio
 import logging
 import motor.motor_asyncio
 import redis.asyncio as redis
-from aiogram import Bot, Dispatcher
-
 import certifi
 import motor.motor_asyncio
 
@@ -12,6 +11,8 @@ mongo_client = motor.motor_asyncio.AsyncIOMotorClient(
     tlsCAFile=certifi.where(),
     serverSelectionTimeoutMS=20000,
 )
+
+from aiogram import Bot, Dispatcher
 
 from config.settings import Settings
 from security.crypto import SaaSCryptoService
